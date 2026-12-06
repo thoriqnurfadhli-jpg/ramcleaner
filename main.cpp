@@ -60,7 +60,7 @@ static void PurgeStandbyList()
     if (!nt) return;
     auto fn = (NtSetSystemInformation_t)GetProcAddress(nt, "NtSetSystemInformation");
     if (!fn) return;
-    if (!EnablePrivilege(SE_PROFILE_SINGLE_PROCESS_NAME)) return;
+    if (!EnablePrivilege(L"SeProfileSingleProcessPrivilege")) return;
     const INT SystemMemoryListInformation = 80;
     ULONG cmdFlushModified = 3;  // MemoryFlushModifiedList
     ULONG cmdPurgeStandby  = 4;  // MemoryPurgeStandbyList
